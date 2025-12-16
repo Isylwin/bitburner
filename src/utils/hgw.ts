@@ -41,6 +41,12 @@ export async function main(ns: NS) {
   const interval = options.i as number;
   const batch_time = options.b as number;
 
+  const actions: Record<'hack' | 'grow' | 'weaken', (t: string) => Promise<number | void>> = {
+    hack: (t) => ns.hack(t),
+    grow: (t) => ns.grow(t),
+    weaken: (t) => ns.weaken(t),
+  };
+
   if (run_once) {
     ns.printf("INFO Only running %s once", fn_name);
   } else {
@@ -54,7 +60,7 @@ export async function main(ns: NS) {
   }
 
   if (run_once) {
-    await ns[fn_name](target);
+    await actions[fn_name as 'hack' | 'grow' | 'weaken'](target);
     ns.printf("INFO Finished script execution at %d", Date.now());
     ns.exit();
   }
@@ -64,6 +70,8 @@ export async function main(ns: NS) {
   let delta = -1;
   runner += delay;
 
+
+
   while (true) {
     start = Date.now();
 
@@ -72,7 +80,7 @@ export async function main(ns: NS) {
       delta = 0; // Delta has been slept - don't sleep again after func exec
     }
 
-    await ns[fn_name](target);
+    await actions[fn_name as 'hack' | 'grow' | 'weaken'](target);
     //ns.printf("INFO finished execution at %d", Date.now());
 
     if (interval > 0) {

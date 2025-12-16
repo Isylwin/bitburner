@@ -3,7 +3,7 @@ import type { NS } from "@ns"
 import { crawl } from 'utils/crawler'
 import { get_max_port_crack, crack_serv } from 'utils/port'
 
-export function autocomplete(data, args) {
+export function autocomplete(data: any, args: any[]) {
   return [...data.servers];
 }
 
@@ -45,9 +45,9 @@ export async function main(ns: NS) {
 
   ns.tprintf("Running in mode: %s", options.mode);
 
-  const hack_program = 'scripts/hack.ts';
-  const grow_program = 'scripts/grow.ts';
-  const weak_program = 'scripts/weaken.ts';
+  const hack_program = 'scripts/hack.js';
+  const grow_program = 'scripts/grow.js';
+  const weak_program = 'scripts/weaken.js';
 
   const ram_cost_hack = ns.getScriptRam(hack_program);
   const ram_cost_grow = ns.getScriptRam(grow_program);

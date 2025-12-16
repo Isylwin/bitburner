@@ -2,7 +2,7 @@ import type { NS } from "@ns"
 
 import { format_money } from 'utils/format'
 
-export function autocomplete(data, args) {
+export function autocomplete(data: any, args: any[]) {
   return [...data.servers];
 }
 

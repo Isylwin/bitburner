@@ -1,6 +1,6 @@
 import type { NS } from "@ns"
 
-import { crawl } from 'utils/crawler'
+import { crawl_all } from 'utils/crawler'
 import { get_max_port_crack } from 'utils/port'
 import { format_money } from 'utils/format'
 import { kill_s } from 'utils/kill'
@@ -11,10 +11,10 @@ export async function main(ns: NS) {
     ['nokill', false], // a default boolean means this flag is a boolean
   ]);
 
-  const program = 'share.ts';
+  const program = 'scripts/share.js';
   const own_name = ns.getScriptName();
 
-  const servers = crawl(ns, 'home', 15)
+  const servers = crawl_all(ns, 'home')
     .filter((val) => ns.hasRootAccess(val))
     .filter((val) => ns.getServerMaxRam(val) > 0 && ns.getServerMaxRam(val) < 1024);
 

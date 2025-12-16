@@ -6,7 +6,7 @@ import { format_money } from 'utils/format'
 import { Target, find_targets } from 'check'
 import { HGW_RAM, WEAKEN_ARG, GROW_ARG, HACK_ARG, DELAY_FLAG, BATCH_FLAG, INTERVAL_FLAG } from 'utils/hgw'
 
-export function autocomplete(data, args) {
+export function autocomplete(data: any, args: any[]) {
   return [...data.servers];
 }
 

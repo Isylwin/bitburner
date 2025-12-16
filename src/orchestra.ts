@@ -1,4 +1,4 @@
-import type { NS } from "@ns"
+import type { NS, Server } from "@ns"
 
 import { crawl_all } from 'utils/crawler'
 import { crack_all } from 'utils/port'

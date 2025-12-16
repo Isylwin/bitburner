@@ -1,10 +1,10 @@
 import type { NS } from "@ns"
 
-export function autocomplete(data, args) {
-return [...data.servers];
+export function autocomplete(data: any, args: any[]) {
+  return [...data.servers];
 }
 
-const findPath = (ns, target, serverName, serverList, ignore, isFound) => {
+function findPath(ns: NS, target: string, serverName: string, serverList: string[], ignore: string[], isFound: boolean) : [string[], boolean] {
 	ignore.push(serverName);
 	let scanResults = ns.scan(serverName);
 	for (let server of scanResults) {
@@ -29,7 +29,7 @@ const findPath = (ns, target, serverName, serverList, ignore, isFound) => {
 /** @param {NS} ns **/
 export async function main(ns: NS) {
 	let startServer = ns.getHostname();
-	let target = ns.args[0];
+	let target = ns.args[0] as string;
 	if (target === undefined) {
 		ns.alert('Please provide target server');
 		return;
